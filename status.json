@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-14T16:15:36.000Z",
+  "checkedAt": "2026-12-14T16:20:34.000Z",
   "intervalMinutes": 5,
   "checks": [
     {
       "state": "up",
       "since": "2026-12-14T09:14:08.000Z",
-      "lastCheckedAt": "2026-12-14T16:15:36.000Z",
-      "latencyMs": 2216,
+      "lastCheckedAt": "2026-12-14T16:20:34.000Z",
+      "latencyMs": 2496,
       "detail": "HTTP 200",
       "id": "website",
       "name": "Website",
@@ -17,8 +17,8 @@
     {
       "state": "up",
       "since": "2026-12-14T09:14:08.000Z",
-      "lastCheckedAt": "2026-12-14T16:15:36.000Z",
-      "latencyMs": 813,
+      "lastCheckedAt": "2026-12-14T16:20:34.000Z",
+      "latencyMs": 877,
       "detail": "HTTP 200",
       "id": "signin",
       "name": "Sign-in",
@@ -28,8 +28,8 @@
     {
       "state": "up",
       "since": "2026-12-14T09:14:08.000Z",
-      "lastCheckedAt": "2026-12-14T16:15:36.000Z",
-      "latencyMs": 895,
+      "lastCheckedAt": "2026-12-14T16:20:34.000Z",
+      "latencyMs": 943,
       "detail": "HTTP 200",
       "id": "data",
       "name": "Data service",
@@ -43,7 +43,7 @@
       "name": "Supabase",
       "affects": "Sign-in, your saved data and file uploads",
       "url": "https://status.supabase.com",
-      "fetchedAt": "2026-12-14T16:15:36.000Z",
+      "fetchedAt": "2026-12-14T16:20:34.000Z",
       "state": "degraded",
       "parts": [
         {
@@ -54,7 +54,7 @@
       "incidents": [
         {
           "title": "Logs and Metrics Issues",
-          "impact": "none",
+          "impact": "minor",
           "startedAt": "2026-12-14T16:14:34Z",
           "url": "https://status.supabase.com"
         }
@@ -65,7 +65,7 @@
       "name": "Lovable",
       "affects": "Loading the FoxTrack app itself",
       "url": "https://status.lovable.dev",
-      "fetchedAt": "2026-12-14T16:15:36.000Z",
+      "fetchedAt": "2026-12-14T16:20:34.000Z",
       "state": "ok",
       "parts": [
         {
@@ -84,7 +84,7 @@
       "name": "Cloudflare",
       "affects": "Reaching foxtrack.studio from your network",
       "url": "https://www.cloudflarestatus.com",
-      "fetchedAt": "2026-12-14T16:15:36.000Z",
+      "fetchedAt": "2026-12-14T16:20:34.000Z",
       "state": "degraded",
       "parts": [
         {
@@ -130,7 +130,7 @@
       "name": "Polar",
       "affects": "Subscriptions and payments",
       "url": "https://status.polar.sh",
-      "fetchedAt": "2026-12-14T16:15:36.000Z",
+      "fetchedAt": "2026-12-14T16:20:34.000Z",
       "state": "ok",
       "parts": [
         {
@@ -165,7 +165,7 @@
       "name": "Resend",
       "affects": "Emails from FoxTrack, such as sign-in links and receipts",
       "url": "https://resend-status.com",
-      "fetchedAt": "2026-12-14T16:15:36.000Z",
+      "fetchedAt": "2026-12-14T16:20:34.000Z",
       "state": "ok",
       "parts": [
         {
@@ -208,7 +208,7 @@
       "name": "Shopify",
       "affects": "Syncing orders from your Shopify store",
       "url": "https://www.shopifystatus.com",
-      "fetchedAt": "2026-12-14T16:15:36.000Z",
+      "fetchedAt": "2026-12-14T16:20:34.000Z",
       "state": "ok",
       "parts": [
         {
