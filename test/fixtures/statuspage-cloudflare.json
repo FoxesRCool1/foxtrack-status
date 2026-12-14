@@ -1,0 +1,23 @@
+{
+  "page": { "id": "y1", "name": "Cloudflare", "url": "https://www.cloudflarestatus.com" },
+  "status": { "indicator": "minor", "description": "Minor Service Outage" },
+  "components": [
+    { "id": "g1", "name": "Cloudflare Sites and Services", "status": "operational", "group": true, "group_id": null },
+    { "id": "g2", "name": "Africa", "status": "under_maintenance", "group": true, "group_id": null },
+    { "id": "k1", "name": "CDN/Cache", "status": "operational", "group": false, "group_id": "g1" },
+    { "id": "k2", "name": "Authoritative DNS", "status": "operational", "group": false, "group_id": "g1" },
+    { "id": "k3", "name": "Workers", "status": "operational", "group": false, "group_id": "g1" },
+    { "id": "k4", "name": "Dashboard", "status": "operational", "group": false, "group_id": "g1" },
+    { "id": "d1", "name": "Lagos, Nigeria - (LOS)", "status": "under_maintenance", "group": false, "group_id": "g2" }
+  ],
+  "incidents": [
+    { "name": "Network performance issues", "impact": "major", "status": "monitoring", "started_at": "2026-12-14T01:00:00.000Z",
+      "shortlink": "https://stspg.io/cf1", "components": [{ "id": "d1", "name": "Lagos, Nigeria - (LOS)" }] },
+    { "name": "Investigating something vague", "impact": "major", "status": "investigating", "started_at": "2026-12-14T02:00:00.000Z",
+      "shortlink": "https://stspg.io/cf2", "components": [] }
+  ],
+  "scheduled_maintenances": [
+    { "name": "Scheduled maintenance in LOS", "impact": "maintenance", "status": "in_progress", "started_at": "2026-12-14T00:00:00.000Z",
+      "shortlink": "https://stspg.io/cf3", "components": [{ "id": "d1", "name": "Lagos, Nigeria - (LOS)" }] }
+  ]
+}

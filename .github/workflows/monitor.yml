@@ -1,0 +1,106 @@
+name: Status check
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+
+# Runs must not overlap: they all write the same `data` branch.
+concurrency:
+  group: status-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    # Scheduled runs always use the default branch; this also guards manual runs from other branches.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # push the `data` branch
+      pages: write
+      id-token: write
+      actions: write    # re-enable this workflow (see "Keep the schedule enabled")
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # `data` is an orphan branch holding only JSON. Check it out as a worktree in _data,
+      # or start an empty orphan branch the very first time.
+      - name: Prepare data worktree
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth 1 origin data:refs/remotes/origin/data
+            git worktree add -B data _data origin/data
+          else
+            git worktree add --detach _data HEAD
+            git -C _data checkout --orphan data
+            git -C _data rm -rf --quiet .
+          fi
+
+      # Exits 0 even when the runner itself has no network (it then writes nothing).
+      - name: Run checks
+        run: node monitor/run.mjs --data _data
+
+      - name: Publish data
+        id: publish
+        run: |
+          set -euo pipefail
+          # Once a week the branch is replaced by a single commit so it never grows.
+          # squash.mjs prints true and stamps state.json when that is due.
+          squash=$(node monitor/squash.mjs --data _data)
+          cd _data
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          msg="Status data $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          if [ "$squash" = true ]; then
+            # Only ever force-push `data`, and only if nobody moved it since we fetched it
+            # (an empty lease means "the branch must not exist yet").
+            lease=$(git rev-parse -q --verify refs/remotes/origin/data || true)
+            git checkout -q --orphan data-squashed
+            git commit -q -m "$msg (squashed)"
+            git branch -M data
+            git push --force-with-lease="refs/heads/data:$lease" origin refs/heads/data:refs/heads/data \
+              || echo "::warning::Could not replace the data branch; the next run retries"
+            echo "squashed=true" >> "$GITHUB_OUTPUT"
+          elif ! git diff --cached --quiet; then
+            git commit -q -m "$msg"
+            # Never force here: if the push loses a race, the next run simply tries again.
+            git push origin refs/heads/data:refs/heads/data \
+              || echo "::warning::Push rejected (not a fast-forward); the next run retries"
+          fi
+
+      # GitHub switches off scheduled workflows after 60 days without repository activity.
+      # Re-enabling the workflow once a week (together with the squash) keeps it alive.
+      - name: Keep the schedule enabled
+        if: steps.publish.outputs.squashed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT repos/${{ github.repository }}/actions/workflows/monitor.yml/enable
+
+      - name: Build site
+        run: node scripts/build-site.mjs --data _data --out _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

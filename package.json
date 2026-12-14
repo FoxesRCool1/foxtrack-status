@@ -1,0 +1,10 @@
+{
+  "name": "foxtrack-status",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "preview": "node scripts/make-sample.mjs --out .sample/data && node scripts/build-site.mjs --data .sample/data --out .sample/site && node scripts/serve.mjs .sample/site"
+  }
+}

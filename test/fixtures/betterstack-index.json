@@ -1,0 +1,15 @@
+{
+  "data": { "id": "1", "type": "status_page", "attributes": { "company_name": "Polar", "aggregate_state": "operational" } },
+  "included": [
+    { "id": "11", "type": "status_page_section", "attributes": { "name": "Production", "position": 0 } },
+    { "id": "12", "type": "status_page_section", "attributes": { "name": "Sandbox", "position": 1 } },
+    { "id": "21", "type": "status_page_resource", "attributes": { "status_page_section_id": 11, "public_name": "API", "status": "operational" } },
+    { "id": "22", "type": "status_page_resource", "attributes": { "status_page_section_id": 11, "public_name": "Checkout", "status": "operational" } },
+    { "id": "23", "type": "status_page_resource", "attributes": { "status_page_section_id": 11, "public_name": "Old service", "status": "not_monitored" } },
+    { "id": "24", "type": "status_page_resource", "attributes": { "status_page_section_id": 12, "public_name": "API", "status": "downtime" } },
+    { "id": "25", "type": "status_page_resource", "attributes": { "status_page_section_id": 12, "public_name": "Checkout", "status": "operational" } },
+    { "id": "31", "type": "status_report", "attributes": { "title": "Event ingestion degraded ", "report_type": "manual", "starts_at": "2026-10-13T09:12:00.000Z", "ends_at": null, "aggregate_state": "resolved" } },
+    { "id": "32", "type": "status_report", "attributes": { "title": "Fixed last week", "report_type": "manual", "starts_at": "2026-12-01T03:00:00.000Z", "ends_at": "2026-12-01T05:00:00.000Z", "aggregate_state": "downtime" } },
+    { "id": "33", "type": "status_report", "attributes": { "title": "Planned upgrade", "report_type": "maintenance", "starts_at": "2026-12-14T03:00:00.000Z", "ends_at": null, "aggregate_state": "maintenance" } }
+  ]
+}

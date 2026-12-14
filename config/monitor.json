@@ -1,0 +1,107 @@
+{
+  "intervalMinutes": 5,
+  "failuresToDown": 2,
+  "confirmDelaySeconds": 45,
+  "timeoutMs": 15000,
+  "userAgent": "foxtrack-status/1 (+https://status.foxtrack.studio)",
+  "controlUrl": "https://www.google.com/generate_204",
+  "supabase": {
+    "projectRef": "cyifamyotqkwcjbbpnhq",
+    "url": "https://cyifamyotqkwcjbbpnhq.supabase.co",
+    "publishableKey": "",
+    "keySourceUrl": "https://foxtrack.studio/"
+  },
+  "brand": [
+    { "from": "https://foxtrack.studio/logo-header-light.png", "to": "logo-header-light.png" },
+    { "from": "https://foxtrack.studio/icons/icon-192.png", "to": "icon-192.png" }
+  ],
+  "checks": [
+    {
+      "id": "website",
+      "name": "Website",
+      "description": "The FoxTrack app loads in your browser",
+      "critical": true,
+      "url": "https://foxtrack.studio/",
+      "expect": { "status": [200] }
+    },
+    {
+      "id": "signin",
+      "name": "Sign-in",
+      "description": "Logging in and staying logged in",
+      "critical": false,
+      "url": "{supabase}/auth/v1/health",
+      "supabaseKey": true,
+      "expect": { "status": [200] },
+      "expectWithoutKey": { "statusBelow": 500, "inconclusive": [401, 403] }
+    },
+    {
+      "id": "data",
+      "name": "Data service",
+      "description": "Loading and saving your orders, filament and printers",
+      "critical": true,
+      "url": "{supabase}/rest/v1/changelog_entries?select=id&limit=0",
+      "supabaseKey": true,
+      "expect": { "status": [200] },
+      "expectWithoutKey": { "statusBelow": 500, "inconclusive": [401, 403] }
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "affects": "Sign-in, your saved data and file uploads",
+      "url": "https://status.supabase.com",
+      "feeds": ["https://status.supabase.com/api/v2/summary.json"],
+      "include": ["^API Gateway$", "^Auth$", "^Database$", "^Connection Pooler$", "^Storage$", "^Edge Functions$", "^Realtime$"],
+      "onNoMatch": "all"
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "affects": "Loading the FoxTrack app itself",
+      "url": "https://status.lovable.dev",
+      "feeds": ["https://status.lovable.dev/api/v2/summary.json"],
+      "include": ["publish", "hosting", "deploy", "domain", "cloud", "apps?$"],
+      "onNoMatch": "all"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "affects": "Reaching foxtrack.studio from your network",
+      "url": "https://www.cloudflarestatus.com",
+      "feeds": ["https://www.cloudflarestatus.com/api/v2/summary.json"],
+      "group": "^Cloudflare Sites and Services$",
+      "include": ["^CDN/Cache$", "^Authoritative DNS$", "^Network$", "^Pages$", "^Workers$", "SSL for SaaS", "^SSL Certificate Provisioning$"],
+      "onNoMatch": "unknown",
+      "incidentsWithoutComponents": false
+    },
+    {
+      "id": "polar",
+      "name": "Polar",
+      "affects": "Subscriptions and payments",
+      "url": "https://status.polar.sh",
+      "feeds": ["https://status.polar.sh/index.json", "https://status.polar.sh/summary.json", "https://status.polar.sh/api/v2/summary.json"],
+      "group": "^Production$", "include": [],
+      "onNoMatch": "all"
+    },
+    {
+      "id": "resend",
+      "name": "Resend",
+      "affects": "Emails from FoxTrack, such as sign-in links and receipts",
+      "url": "https://resend-status.com",
+      "feeds": ["https://resend-status.com/api/v2/summary.json"],
+      "include": ["api", "smtp", "email", "send", "webhook"],
+      "exclude": ["dashboard"],
+      "onNoMatch": "all"
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "affects": "Syncing orders from your Shopify store",
+      "url": "https://www.shopifystatus.com",
+      "feeds": ["https://www.shopifystatus.com/api/v2/summary.json", "https://www.shopifystatus.com/api/v2/status.json"],
+      "include": ["api", "admin", "third.party"],
+      "onNoMatch": "all"
+    }
+  ]
+}
