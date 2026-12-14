@@ -156,9 +156,7 @@ function renderChecks(status, history, now) {
 
     return h('article', { class: 'check' },
       h('div', { class: 'check-top' },
-        h('div', {},
-          h('h3', {}, check.name),
-          h('p', { class: 'check-desc' }, check.description)),
+        h('h3', {}, check.name),
         h('div', { class: 'check-side' },
           statePill(state),
           fine && h('span', { class: 'check-fine' }, fine))),

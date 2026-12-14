@@ -206,7 +206,6 @@ h2 { margin: 0; font: 600 clamp(1.6rem, 4.6vw, 1.95rem)/1.15 var(--serif); lette
 .check + .check { border-top: 1px solid var(--border); }
 .check-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .check h3 { margin: 0; font: 600 1.45rem/1.15 var(--serif); }
-.check-desc { margin: 3px 0 0; font-size: 14px; color: var(--muted); }
 .check-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
 .check-fine { font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; text-align: right; }
 
