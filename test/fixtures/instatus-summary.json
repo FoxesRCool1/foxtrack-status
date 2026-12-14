@@ -1,0 +1,7 @@
+{
+  "page": { "name": "Example", "url": "https://example.instatus.com", "status": "HASISSUES" },
+  "activeIncidents": [
+    { "id": "i1", "name": "API errors", "started": "2026-12-14T03:00:00.000Z", "status": "INVESTIGATING", "impact": "MAJOROUTAGE", "url": "https://example.instatus.com/i1" }
+  ],
+  "activeMaintenances": []
+}

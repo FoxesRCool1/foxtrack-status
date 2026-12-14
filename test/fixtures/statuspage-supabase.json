@@ -1,0 +1,24 @@
+{
+  "page": { "id": "x1", "name": "Supabase", "url": "https://status.supabase.com" },
+  "status": { "indicator": "minor", "description": "Minor Service Outage" },
+  "components": [
+    { "id": "c1", "name": "API Gateway", "status": "operational", "group": false, "group_id": null },
+    { "id": "c2", "name": "Auth", "status": "degraded_performance", "group": false, "group_id": null },
+    { "id": "c3", "name": "Database", "status": "operational", "group": false, "group_id": null },
+    { "id": "c4", "name": "Storage", "status": "operational", "group": false, "group_id": null },
+    { "id": "c5", "name": "Realtime", "status": "operational", "group": false, "group_id": null },
+    { "id": "c6", "name": "Management API", "status": "major_outage", "group": false, "group_id": null },
+    { "id": "c7", "name": "Dashboard", "status": "operational", "group": false, "group_id": null }
+  ],
+  "incidents": [
+    { "name": "Elevated Auth latency", "impact": "minor", "status": "investigating", "started_at": "2026-12-14T03:10:00.000Z",
+      "shortlink": "https://stspg.io/abc", "components": [{ "id": "c2", "name": "Auth" }] },
+    { "name": "Management API errors", "impact": "major", "status": "identified", "started_at": "2026-12-14T02:00:00.000Z",
+      "shortlink": "https://stspg.io/def", "components": [{ "id": "c6", "name": "Management API" }] },
+    { "name": "Old database blip", "impact": "major", "status": "resolved", "started_at": "2026-12-10T02:00:00.000Z",
+      "shortlink": "https://stspg.io/ghi", "components": [{ "id": "c3", "name": "Database" }] },
+    { "name": "Something generic", "impact": "major", "status": "investigating", "started_at": "2026-12-14T04:00:00.000Z",
+      "shortlink": "https://stspg.io/jkl", "components": [] }
+  ],
+  "scheduled_maintenances": []
+}

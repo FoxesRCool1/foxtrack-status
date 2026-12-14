@@ -1,0 +1,12 @@
+{
+  "data": { "id": "1", "type": "status_page", "attributes": { "company_name": "Polar", "aggregate_state": "degraded" } },
+  "included": [
+    { "id": "11", "type": "status_page_section", "attributes": { "name": "Services" } },
+    { "id": "21", "type": "status_page_resource", "attributes": { "public_name": "API", "status": "operational" } },
+    { "id": "22", "type": "status_page_resource", "attributes": { "public_name": "Checkout", "status": "degraded" } },
+    { "id": "23", "type": "status_page_resource", "attributes": { "public_name": "Old service", "status": "not_monitored" } },
+    { "id": "31", "type": "status_report", "attributes": { "title": "Slow checkout", "report_type": "manual", "starts_at": "2026-12-14T03:00:00.000Z", "ends_at": null, "aggregate_state": "degraded" } },
+    { "id": "32", "type": "status_report", "attributes": { "title": "Fixed last week", "report_type": "manual", "starts_at": "2026-12-01T03:00:00.000Z", "ends_at": "2026-12-01T05:00:00.000Z", "aggregate_state": "downtime" } },
+    { "id": "33", "type": "status_report", "attributes": { "title": "Planned upgrade", "report_type": "maintenance", "starts_at": "2026-12-14T03:00:00.000Z", "ends_at": null, "aggregate_state": "maintenance" } }
+  ]
+}
