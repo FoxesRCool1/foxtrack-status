@@ -95,7 +95,7 @@ function renderHeadline(status, now) {
     head = { level: 'unknown', title: 'Can’t load status', detail: 'The status data could not be loaded. Check your connection and reload the page.' };
   }
   $('hero').dataset.level = head.level;
-  $('seal').replaceChildren(icon(LEVEL_ICON[head.level]));
+  $('hero-icon').replaceChildren(icon(LEVEL_ICON[head.level]));
   $('headline').textContent = head.title;
   $('headline-detail').textContent = head.detail;
   document.title = head.level === 'empty' ? 'FoxTrack Status' : `${head.title} · FoxTrack Status`;
@@ -325,7 +325,7 @@ appIcon.addEventListener('load', () => {
 });
 appIcon.src = 'assets/icon-192.png';
 
-$('seal').replaceChildren(icon('dots'));
+$('hero-icon').replaceChildren(icon('dots'));
 load();
 setInterval(load, REFRESH_MS);
 // Re-render between fetches so "3 minutes ago" and the out-of-date rule keep moving.

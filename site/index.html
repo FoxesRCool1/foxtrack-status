@@ -33,13 +33,9 @@
 
   <main>
     <section class="hero" id="hero" data-level="loading" aria-live="polite">
-      <div class="seal" id="seal" aria-hidden="true"></div>
-      <div class="hero-text">
-        <p class="eyebrow">Right now</p>
-        <h1 id="headline">Checking&hellip;</h1>
-        <p class="hero-detail" id="headline-detail"></p>
-        <p class="hero-meta" id="headline-meta"></p>
-      </div>
+      <h1><span class="hero-icon" id="hero-icon" aria-hidden="true"></span><span id="headline">Checking&hellip;</span></h1>
+      <p class="hero-detail" id="headline-detail"></p>
+      <p class="hero-meta" id="headline-meta"></p>
     </section>
 
     <noscript>
@@ -62,8 +58,7 @@
 
     <section aria-labelledby="h-deps">
       <div class="section-head">
-        <h2 id="h-deps">Services FoxTrack relies on</h2>
-        <p>From each provider&rsquo;s own status page</p>
+        <h2 id="h-deps">Core Services</h2>
       </div>
       <div class="card" id="dependencies"></div>
     </section>
@@ -78,7 +73,6 @@
   </main>
 
   <footer class="colophon">
-    <p id="footnote">Checks run automatically from GitHub, on separate hosting from FoxTrack, so this page stays up when FoxTrack does not.</p>
     <p><span id="timezone-note"></span> <a href="https://foxtrack.studio">foxtrack.studio</a></p>
   </footer>
 

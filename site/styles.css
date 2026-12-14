@@ -32,7 +32,7 @@
   --amber: #765426;
   --amber-fill: #c2933f;   /* lighter amber for small marks; --amber is for text */
   --quiet: #6f6457;        /* out of date / unknown */
-  --radius: 12px;
+  --radius: 8px;
   --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --gutter: clamp(16px, 4vw, 32px);
@@ -87,7 +87,7 @@ a:hover { text-decoration-color: currentColor; }
   margin-left: 2px;
   padding-left: 12px;
   border-left: 1px solid var(--border);
-  font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  font-size: 15px; font-weight: 500;
   color: var(--muted);
 }
 .back-link {
@@ -106,59 +106,27 @@ a:hover { text-decoration-color: currentColor; }
 /* ── Headline ──────────────────────────────────────────────── */
 .hero {
   --tone: var(--quiet);
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(16px, 3.5vw, 28px);
-  margin-top: 6px;
-  padding: clamp(24px, 5vw, 44px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background:
-    linear-gradient(color-mix(in srgb, var(--tone) 7%, transparent), color-mix(in srgb, var(--tone) 2%, transparent)),
-    var(--card);
-}
-/* a second hairline inside the edge, like a printed label */
-.hero::after {
-  content: "";
-  position: absolute; inset: 6px;
-  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
-  border-radius: 7px;
-  pointer-events: none;
+  margin-top: 8px;
+  padding-bottom: clamp(24px, 5vw, 36px);
+  border-bottom: 1px solid var(--border);
 }
 .hero[data-level="ok"] { --tone: var(--accent); }
 .hero[data-level="problems"] { --tone: var(--amber); }
 .hero[data-level="down"] { --tone: var(--danger); }
 
-.seal {
-  flex: none;
-  display: grid; place-items: center;
-  width: clamp(48px, 9vw, 68px);
-  aspect-ratio: 1;
-  margin-top: 4px;
-  border-radius: 50%;
-  background: var(--tone);
-  color: var(--card);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--tone) 16%, transparent);
-}
-.seal svg { width: 54%; height: 54%; }
-.hero[data-level="loading"] .seal { opacity: 0.35; }
-
-.hero-text { min-width: 0; }
-.eyebrow {
-  margin: 0 0 4px;
-  font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--tone);
-}
 h1 {
+  display: flex; align-items: center; gap: 12px;
   margin: 0;
-  font: 500 clamp(2.5rem, 8.4vw, 4.25rem)/0.98 var(--serif);
-  letter-spacing: -0.015em;
+  font: 500 clamp(1.9rem, 5.6vw, 2.5rem)/1.1 var(--serif);
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
-.hero-detail { margin: 14px 0 0; max-width: 54ch; font-size: clamp(1rem, 2.4vw, 1.0625rem); text-wrap: pretty; }
+.hero-icon { display: inline-flex; flex: none; color: var(--tone); }
+.hero-icon svg { width: 0.8em; height: 0.8em; }
+.hero[data-level="loading"] .hero-icon { opacity: 0.35; }
+.hero-detail { margin: 10px 0 0; max-width: 54ch; font-size: clamp(1rem, 2.4vw, 1.0625rem); text-wrap: pretty; }
 .hero-detail:empty { display: none; }
-.hero-meta { margin: 10px 0 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hero-meta { margin: 6px 0 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .hero-meta:empty { display: none; }
 
 .notice {
@@ -168,7 +136,7 @@ h1 {
 
 /* ── Sections ──────────────────────────────────────────────── */
 section + section, noscript + section { margin-top: clamp(36px, 7vw, 56px); }
-.hero + section { margin-top: clamp(36px, 7vw, 56px); }
+.hero + section, .hero + noscript + section { margin-top: clamp(28px, 6vw, 44px); }
 .section-head {
   display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
   gap: 2px 16px;
@@ -187,16 +155,13 @@ h2 { margin: 0; font: 600 clamp(1.6rem, 4.6vw, 1.95rem)/1.15 var(--serif); lette
 /* ── Status words ──────────────────────────────────────────── */
 .state {
   --tone: var(--quiet);
-  display: inline-flex; align-items: center; gap: 7px;
+  display: inline-flex; align-items: center; gap: 6px;
   flex: none;
-  padding: 4px 11px 4px 9px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--tone) 11%, transparent);
   color: var(--tone);
-  font-size: 13px; font-weight: 600; line-height: 1.4;
+  font-size: 13.5px; font-weight: 600; line-height: 1.4;
   white-space: nowrap;
 }
-.state svg { width: 13px; height: 13px; flex: none; }
+.state svg { width: 14px; height: 14px; flex: none; }
 .state[data-tone="ok"] { --tone: var(--accent); }
 .state[data-tone="warn"] { --tone: var(--amber); }
 .state[data-tone="bad"] { --tone: var(--danger); }
@@ -336,11 +301,9 @@ h2 { margin: 0; font: 600 clamp(1.6rem, 4.6vw, 1.95rem)/1.15 var(--serif); lette
   .brand-word { font-size: 1.55rem; }
   .brand-logo { height: 30px; width: 30px; }
   .back-link { padding: 7px 12px; font-size: 13.5px; }
-  /* the mark, name and STATUS tag need the room: shorter button text on phones */
+  /* the mark, name and Status tag need the room: shorter button text on phones */
   .back-link .wide { display: none; }
   .back-link .narrow { display: inline; }
-  .hero { flex-direction: column; gap: 14px; }
-  .seal { margin-top: 0; }
   .bars { gap: 1px; height: 32px; }
   .bar { border-radius: 1px; }
   .dep { grid-template-columns: minmax(0, 1fr) auto; }
