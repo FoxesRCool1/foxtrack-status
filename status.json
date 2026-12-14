@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-14T09:14:08.000Z",
+  "intervalMinutes": 5,
+  "checks": [
+    {
+      "state": "up",
+      "since": "2026-12-14T09:14:08.000Z",
+      "lastCheckedAt": "2026-12-14T09:14:08.000Z",
+      "latencyMs": 203,
+      "detail": "HTTP 200",
+      "id": "website",
+      "name": "Website",
+      "description": "The FoxTrack app loads in your browser",
+      "critical": true
+    },
+    {
+      "state": "up",
+      "since": "2026-12-14T09:14:08.000Z",
+      "lastCheckedAt": "2026-12-14T09:14:08.000Z",
+      "latencyMs": 998,
+      "detail": "HTTP 200",
+      "id": "signin",
+      "name": "Sign-in",
+      "description": "Logging in and staying logged in",
+      "critical": false
+    },
+    {
+      "state": "up",
+      "since": "2026-12-14T09:14:08.000Z",
+      "lastCheckedAt": "2026-12-14T09:14:08.000Z",
+      "latencyMs": 972,
+      "detail": "HTTP 200",
+      "id": "data",
+      "name": "Data service",
+      "description": "Loading and saving your orders, filament and printers",
+      "critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "affects": "Sign-in, your saved data and file uploads",
+      "url": "https://status.supabase.com",
+      "fetchedAt": "2026-12-14T09:14:08.000Z",
+      "state": "ok",
+      "parts": [
+        {
+          "name": "Auth",
+          "state": "ok"
+        }
+      ],
+      "incidents": []
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "affects": "Loading the FoxTrack app itself",
+      "url": "https://status.lovable.dev",
+      "fetchedAt": "2026-12-14T09:14:08.000Z",
+      "state": "ok",
+      "parts": [
+        {
+          "name": "Published customer sites",
+          "state": "ok"
+        },
+        {
+          "name": "Cloud",
+          "state": "ok"
+        }
+      ],
+      "incidents": []
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "affects": "Reaching foxtrack.studio from your network",
+      "url": "https://www.cloudflarestatus.com",
+      "fetchedAt": "2026-12-14T09:14:08.000Z",
+      "state": "degraded",
+      "parts": [
+        {
+          "name": "CDN/Cache",
+          "state": "ok"
+        },
+        {
+          "name": "Authoritative DNS",
+          "state": "ok"
+        },
+        {
+          "name": "Network",
+          "state": "ok"
+        },
+        {
+          "name": "SSL Certificate Provisioning",
+          "state": "ok"
+        },
+        {
+          "name": "SSL for SaaS Provisioning",
+          "state": "ok"
+        },
+        {
+          "name": "Workers",
+          "state": "degraded"
+        },
+        {
+          "name": "Pages",
+          "state": "ok"
+        }
+      ],
+      "incidents": [
+        {
+          "title": "Changes to Cloudflare Workers are not producing Event Subscription events",
+          "impact": "minor",
+          "startedAt": "2026-11-10T01:53:58.905Z",
+          "url": "https://www.cloudflarestatus.com/incidents/0ocqieaifg7h"
+        }
+      ]
+    },
+    {
+      "id": "polar",
+      "name": "Polar",
+      "affects": "Subscriptions and payments",
+      "url": "https://status.polar.sh",
+      "fetchedAt": "2026-12-14T09:14:08.000Z",
+      "state": "ok",
+      "parts": [
+        {
+          "name": "Dashboard",
+          "state": "ok"
+        },
+        {
+          "name": "API",
+          "state": "ok"
+        },
+        {
+          "name": "Checkout",
+          "state": "ok"
+        },
+        {
+          "name": "Workers",
+          "state": "ok"
+        },
+        {
+          "name": "Webhooks",
+          "state": "ok"
+        },
+        {
+          "name": "Docs",
+          "state": "ok"
+        }
+      ],
+      "incidents": []
+    },
+    {
+      "id": "resend",
+      "name": "Resend",
+      "affects": "Emails from FoxTrack, such as sign-in links and receipts",
+      "url": "https://resend-status.com",
+      "fetchedAt": "2026-12-14T09:14:08.000Z",
+      "state": "ok",
+      "parts": [
+        {
+          "name": "Single Email",
+          "state": "ok"
+        },
+        {
+          "name": "Batch Emails",
+          "state": "ok"
+        },
+        {
+          "name": "Broadcast Emails",
+          "state": "ok"
+        },
+        {
+          "name": "Scheduled Emails",
+          "state": "ok"
+        },
+        {
+          "name": "SMTP",
+          "state": "ok"
+        },
+        {
+          "name": "General API",
+          "state": "ok"
+        },
+        {
+          "name": "Email Events",
+          "state": "ok"
+        },
+        {
+          "name": "Webhooks",
+          "state": "ok"
+        }
+      ],
+      "incidents": []
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "affects": "Syncing orders from your Shopify store",
+      "url": "https://www.shopifystatus.com",
+      "fetchedAt": "2026-12-14T09:14:08.000Z",
+      "state": "ok",
+      "parts": [
+        {
+          "name": "Admin",
+          "state": "ok"
+        },
+        {
+          "name": "API & Mobile",
+          "state": "ok"
+        },
+        {
+          "name": "Third party services",
+          "state": "ok"
+        }
+      ],
+      "incidents": []
+    }
+  ]
+}
