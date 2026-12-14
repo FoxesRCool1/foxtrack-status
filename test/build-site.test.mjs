@@ -13,7 +13,7 @@ function makeSite() {
   const site = tmp();
   mkdirSync(join(site, 'assets'));
   writeFileSync(join(site, 'index.html'), '<html></html>');
-  writeFileSync(join(site, 'assets', 'logo-light.png'), 'from-site');
+  writeFileSync(join(site, 'assets', 'logo-header-light.png'), 'from-site');
   return site;
 }
 
@@ -22,13 +22,13 @@ test('copies site, data json and brand without overwriting site assets', () => {
   mkdirSync(join(data, 'brand'));
   writeFileSync(join(data, 'status.json'), '{"a":1}');
   writeFileSync(join(data, 'history.json'), '{"b":2}');
-  writeFileSync(join(data, 'brand', 'logo-light.png'), 'from-data');
+  writeFileSync(join(data, 'brand', 'logo-header-light.png'), 'from-data');
   writeFileSync(join(data, 'brand', 'icon-192.png'), 'icon');
   build(data, out, site);
   assert.equal(readFileSync(join(out, 'index.html'), 'utf8'), '<html></html>');
   assert.equal(readFileSync(join(out, 'data', 'status.json'), 'utf8'), '{"a":1}');
   assert.equal(readFileSync(join(out, 'data', 'history.json'), 'utf8'), '{"b":2}');
-  assert.equal(readFileSync(join(out, 'assets', 'logo-light.png'), 'utf8'), 'from-site');
+  assert.equal(readFileSync(join(out, 'assets', 'logo-header-light.png'), 'utf8'), 'from-site');
   assert.equal(readFileSync(join(out, 'assets', 'icon-192.png'), 'utf8'), 'icon');
   assert.equal(existsSync(join(out, '.nojekyll')), true);
 });

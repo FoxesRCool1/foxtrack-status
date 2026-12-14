@@ -55,7 +55,7 @@ answers 401 before the service is reached, so both checks then show *Not checked
 *Working*; a 5xx still counts as a failure. To pin it instead, put it in
 `supabase.publishableKey` in `config/monitor.json`. Never put any other key there.
 
-The FoxTrack logo and icon are copied once from foxtrack.studio to `brand/` on the `data` branch and served
+The FoxTrack mark (`logo-header-light.png`) and icon are copied once from foxtrack.studio to `brand/` on the `data` branch and served
 from Pages after that. Until the first successful copy the page shows a text wordmark.
 
 ### How often

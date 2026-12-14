@@ -1,5 +1,5 @@
 import {
-  HISTORY_DAYS, dayBars, formatDuration, formatUptime, headline, isStale,
+  HISTORY_DAYS, dayBars, formatDuration, formatUptime, headline, isStale, leadingBlankDays,
   recentIncidents, timeAgo, uptimePercent,
 } from './view.js';
 
@@ -136,6 +136,11 @@ function renderChecks(status, history, now) {
     const days = history?.days?.[check.id];
     const bars = dayBars(days, now);
     const uptime = formatUptime(uptimePercent(days, now));
+    const blank = leadingBlankDays(bars);
+    // Label the blank stretch so it does not read as a gap. Width is set below; fitGapLabels()
+    // moves the words under the strip when the stretch is too narrow to hold them.
+    const gapLabel = blank > 0 ? h('span', { class: 'gap-label', 'aria-hidden': 'true' }, h('span', {}, 'Not monitored')) : null;
+    if (gapLabel) gapLabel.style.width = `${(100 * blank) / bars.length}%`;
     const badDays = bars.filter((b) => b.kind === 'minor' || b.kind === 'major').length;
 
     // When the data is old we no longer know the state, so do not show it as current.
@@ -158,13 +163,26 @@ function renderChecks(status, history, now) {
           statePill(state),
           fine && h('span', { class: 'check-fine' }, fine))),
       h('div', { class: 'bars', role: 'img', 'aria-label': summary },
-        bars.map((bar) => h('span', { class: 'bar', data: { kind: bar.kind, date: bar.date, down: String(bar.down) } }))),
+        bars.map((bar) => h('span', { class: 'bar', data: { kind: bar.kind, date: bar.date, down: String(bar.down) } })),
+        gapLabel),
       h('div', { class: 'bars-foot' },
-        h('span', {}, `${HISTORY_DAYS} days ago`),
+        h('span', {}, blank > 0 && h('span', { class: 'gap-note' }, 'Not monitored \u00b7 '), `${HISTORY_DAYS} days ago`),
         h('span', { class: 'uptime' }, uptime ? [h('strong', {}, uptime), ' uptime'] : 'No history yet'),
         h('span', {}, 'Today')));
   }));
+  fitGapLabels();
 }
+
+/** Show "Not monitored" on the blank stretch when it fits there, otherwise just under it. */
+function fitGapLabels() {
+  for (const check of document.querySelectorAll('.check')) {
+    const label = check.querySelector('.gap-label');
+    if (!label) continue;
+    check.classList.toggle('gap-below', label.firstElementChild.offsetWidth > label.clientWidth);
+  }
+}
+window.addEventListener('resize', fitGapLabels);
+document.fonts?.ready.then(fitGapLabels);
 
 const DEP_STATE = {
   ok: { tone: 'ok', icon: 'check', label: 'No problems' },
@@ -284,7 +302,7 @@ function barAt(event) {
   // In the 1-2px gap between bars, or just above/below: stay on the nearest bar in that row.
   const row = el?.closest?.('.bars');
   if (!row) return null;
-  return [...row.children].find((b) => b.getBoundingClientRect().right >= event.clientX) ?? null;
+  return [...row.querySelectorAll('.bar')].find((b) => b.getBoundingClientRect().right >= event.clientX) ?? null;
 }
 document.addEventListener('pointermove', (event) => {
   const bar = barAt(event);
@@ -296,9 +314,9 @@ document.addEventListener('pointerdown', (event) => {
 });
 document.addEventListener('scroll', hideTip, { passive: true });
 
-/* FoxTrack's own logo and icon are cached by the monitor; fall back to the wordmark until then. */
+/* FoxTrack's mark and icon are cached by the monitor. The mark sits beside the name, which always shows. */
 const logo = $('brand-logo');
-const useLogo = () => { logo.hidden = false; $('brand-word').hidden = true; };
+const useLogo = () => { logo.hidden = false; };
 if (logo.complete && logo.naturalWidth) useLogo(); else logo.addEventListener('load', useLogo);
 const appIcon = new Image();
 appIcon.addEventListener('load', () => {

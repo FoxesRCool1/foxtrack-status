@@ -12,7 +12,7 @@
     "keySourceUrl": "https://foxtrack.studio/"
   },
   "brand": [
-    { "from": "https://foxtrack.studio/logo-light.png", "to": "logo-light.png" },
+    { "from": "https://foxtrack.studio/logo-header-light.png", "to": "logo-header-light.png" },
     { "from": "https://foxtrack.studio/icons/icon-192.png", "to": "icon-192.png" }
   ],
   "checks": [

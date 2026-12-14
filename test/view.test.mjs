@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   STALE_AFTER_MS, dayBars, formatDuration, formatUptime, headline, isStale,
-  lastDays, recentIncidents, timeAgo, uptimePercent,
+  lastDays, leadingBlankDays, recentIncidents, timeAgo, uptimePercent,
 } from '../site/js/view.js';
 
 const NOW = Date.parse('2026-12-14T10:00:00Z');
@@ -124,6 +124,13 @@ test('days before monitoring began are blank, not up', () => {
   assert.deepEqual(bars.slice(0, 87).map((b) => b.kind), Array(87).fill('none'));
   assert.deepEqual(bars.slice(-3).map((b) => b.kind), ['ok', 'minor', 'major']);
   assert.equal(bars.at(-2).down, 600);
+});
+
+test('the blank stretch before monitoring began is counted for its label', () => {
+  const days = { '2026-12-12': [43200, 0], '2026-12-13': [0, 0], '2026-12-14': [36000, 0] };
+  assert.equal(leadingBlankDays(dayBars(days, NOW)), 87); // a later unmonitored day is not part of it
+  assert.equal(leadingBlankDays(dayBars({}, NOW)), 90);
+  assert.equal(leadingBlankDays(dayBars({ '2026-09-16': [86400, 0] }, NOW)), 0);
 });
 
 test('a day with a bucket but zero monitored seconds is blank', () => {

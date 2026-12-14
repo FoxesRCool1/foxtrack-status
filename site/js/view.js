@@ -153,6 +153,12 @@ export function dayBars(days, now, count = HISTORY_DAYS) {
   });
 }
 
+/** How many days at the start of the strip were not monitored (the blank stretch on the left). */
+export function leadingBlankDays(bars) {
+  const first = bars.findIndex((bar) => bar.kind !== 'none');
+  return first === -1 ? bars.length : first;
+}
+
 /** Uptime over the monitored part of the window, 0-100, or null when nothing was monitored. */
 export function uptimePercent(days, now, count = HISTORY_DAYS) {
   let monitored = 0;
