@@ -22,8 +22,24 @@ test('a Cloudflare challenge is inconclusive, whatever the status', () => {
 
 test('keyed checks use the laxer rule only without a key', () => {
   assert.deepEqual(ruleFor(byId.signin, true), { status: [200] });
-  assert.deepEqual(ruleFor(byId.signin, false), { statusBelow: 500 });
+  assert.deepEqual(ruleFor(byId.signin, false), { statusBelow: 500, inconclusive: [401, 403] });
   assert.deepEqual(ruleFor(byId.website, false), byId.website.expect);
+});
+
+test('data service: only a real 200 from the table endpoint counts as working', () => {
+  assert.match(byId.data.url, /\/rest\/v1\/changelog_entries\?select=id&limit=0$/);
+  assert.equal(byId.data.method, undefined); // GET
+  const keyed = ruleFor(byId.data, true);
+  assert.equal(judge(keyed, { status: 200, body: '[]' }).outcome, 'ok');
+  // 401 "Secret API key required" is the gateway talking; it never reached the database.
+  assert.deepEqual(judge(keyed, { status: 401 }), { outcome: 'fail', reason: 'HTTP 401', detail: 'HTTP 401' });
+  for (const status of [403, 404, 500, 503, 540]) assert.equal(judge(keyed, { status }).outcome, 'fail');
+});
+
+test('data service without a key: a gateway refusal is no verdict, a 5xx is still a failure', () => {
+  const bare = ruleFor(byId.data, false);
+  for (const status of [401, 403]) assert.equal(judge(bare, { status }).outcome, 'inconclusive');
+  assert.equal(judge(bare, { status: 503 }).outcome, 'fail');
 });
 
 test('key headers: apikey always, Authorization only for JWT keys, nothing for unkeyed checks', () => {

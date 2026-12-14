@@ -31,11 +31,14 @@ function statuspage(j) {
 
 function betterStack(j, now) {
   const rows = (type) => j.included.filter((r) => r.type === type).map((r) => r.attributes);
+  // Sections ("Production", "Sandbox") play the role of groups; the same part can appear in each.
+  const sections = new Map(j.included.filter((r) => r.type === 'status_page_section').map((r) => [String(r.id), r.attributes.name]));
   const parts = rows('status_page_resource')
     .filter((a) => BETTERSTACK[a.status])
-    .map((a) => ({ key: a.public_name, name: a.public_name, state: BETTERSTACK[a.status] }));
+    .map((a) => ({ key: `${a.status_page_section_id}/${a.public_name}`, name: a.public_name, group: sections.get(String(a.status_page_section_id)), state: BETTERSTACK[a.status] }));
+  // A finished report keeps ends_at null and is only marked by aggregate_state "resolved".
   const incidents = rows('status_report')
-    .filter((a) => a.report_type !== 'maintenance' && (!a.ends_at || Date.parse(a.ends_at) > now))
+    .filter((a) => a.report_type !== 'maintenance' && a.aggregate_state !== 'resolved' && (!a.ends_at || Date.parse(a.ends_at) > now))
     .map((a) => ({ title: a.title, impact: a.aggregate_state, startedAt: a.starts_at, severe: SEVERE.test(a.aggregate_state ?? ''), keys: [] }));
   return { overall: BETTERSTACK[j.data.attributes.aggregate_state], parts, incidents, maintenances: [] };
 }

@@ -51,12 +51,29 @@ test('one unconfirmed failure does not change the headline', () => {
   assert.match(head.detail, /Website failed one check just now and is being checked again\./);
 });
 
-test('a provider reporting problems turns the page to "Some problems"', () => {
-  for (const state of ['degraded', 'outage']) {
-    const head = headline(status({ dependencies: [dep('Polar', state)] }), NOW);
-    assert.equal(head.level, 'problems');
-    assert.equal(head.detail, 'Polar is reporting problems. That can affect subscriptions and payments.');
-  }
+test('a provider outage turns the page to "Some problems"', () => {
+  const head = headline(status({ dependencies: [dep('Polar', 'outage')] }), NOW);
+  assert.equal(head.level, 'problems');
+  assert.equal(head.title, 'Some problems');
+  assert.equal(head.detail, 'Polar is reporting an outage. That can affect subscriptions and payments.');
+});
+
+test('a minor provider issue keeps "All working" and adds one short line', () => {
+  // Real case: Cloudflare carried a minor Workers incident for weeks that never touched FoxTrack.
+  const head = headline(status({ dependencies: [dep('Cloudflare', 'degraded'), dep('Resend', 'ok')] }), NOW);
+  assert.equal(head.level, 'ok');
+  assert.equal(head.title, 'All working');
+  assert.equal(head.detail, 'Website, sign-in and data service are all responding. Cloudflare is reporting a minor issue.');
+  const two = headline(status({ dependencies: [dep('Cloudflare', 'degraded'), dep('Polar', 'degraded')] }), NOW);
+  assert.equal(two.level, 'ok');
+  assert.match(two.detail, /Cloudflare and Polar are reporting minor issues\.$/);
+});
+
+test('minor provider issues are still named when something else is wrong', () => {
+  const head = headline(status({ states: ['up', 'down', 'up'], dependencies: [dep('Supabase', 'degraded')] }), NOW);
+  assert.equal(head.level, 'problems');
+  assert.equal(head.detail, 'Sign-in is not responding. Supabase is reporting a minor issue.');
+  assert.equal(headline(status({ states: ['failing', 'up', 'up'], dependencies: [dep('Supabase', 'degraded')] }), NOW).level, 'ok');
 });
 
 test('unknown or maintenance providers do not turn the page yellow', () => {

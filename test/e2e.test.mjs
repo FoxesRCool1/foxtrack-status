@@ -32,7 +32,7 @@ const world = () => listen((req, res) => {
   if (pathname === '/app.js') return send(200, `createClient("${base(res.req.socket.server)}/supabase","${KEY}")`);
   if (pathname === '/204') return send(204);
   if (pathname === '/supabase/auth/v1/health') return keyed ? send(200, '{}') : send(401);
-  if (pathname === '/supabase/rest/v1/') return send(keyed ? 200 : 401);
+  if (pathname === '/supabase/rest/v1/changelog_entries') return keyed ? send(200, '[]', 'application/json') : send(401);
   if (pathname === '/feed.json') return send(200, fixture('statuspage-supabase'), 'application/json');
   return send(404);
 });
@@ -42,7 +42,7 @@ function config(site, dead) {
   const checks = [
     { id: 'website', name: 'Website', description: 'w', critical: true, url: `${w}/`, expect: { status: [200], bodyIncludes: '<div id="root"' } },
     { id: 'signin', name: 'Sign-in', description: 's', critical: false, url: '{supabase}/auth/v1/health', supabaseKey: true, expect: { status: [200] }, expectWithoutKey: { statusBelow: 500 } },
-    { id: 'data', name: 'Data service', description: 'd', critical: true, url: dead ? `${dead}/rest/v1/` : '{supabase}/rest/v1/', method: 'HEAD', supabaseKey: true, expect: { statusBelow: 500 } },
+    { id: 'data', name: 'Data service', description: 'd', critical: true, url: dead ? `${dead}/rest/v1/changelog_entries?select=id&limit=0` : '{supabase}/rest/v1/changelog_entries?select=id&limit=0', supabaseKey: true, expect: { status: [200] }, expectWithoutKey: { statusBelow: 500, inconclusive: [401, 403] } },
   ];
   return {
     intervalMinutes: 5, failuresToDown: 2, confirmDelaySeconds: 45, timeoutMs: 3000, userAgent: 'test/1', controlUrl: `${w}/204`,

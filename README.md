@@ -14,7 +14,9 @@ database (Supabase), so it stays up when they are down. No secrets, no paid serv
   uptime percentage. Days before monitoring began are blank and are left out of the percentage.
 - **Services FoxTrack relies on**: Supabase, Lovable, Cloudflare, Polar, Resend and Shopify, read from their
   public status feeds, with what each one affects. Only the parts listed in `config/monitor.json` count.
-  A feed that cannot be read shows *Unknown*, never *Down*.
+  A feed that cannot be read shows *Unknown*, never *Down*. While FoxTrack's own checks pass, only a provider
+  *outage* turns the headline to *Some problems*; a minor provider issue keeps *All working* with one short
+  line naming the provider, and its row still shows the problem.
 - **Past incidents**: what, start, end and length, written automatically.
 
 ## How it works
@@ -44,12 +46,13 @@ The checks use health endpoints only and never read customer data:
 | --- | --- | --- |
 | Website | `GET https://foxtrack.studio/` | HTTP 200 |
 | Sign-in | `GET <supabase>/auth/v1/health` | HTTP 200 |
-| Data service | `HEAD <supabase>/rest/v1/` | any answer below HTTP 500 |
+| Data service | `GET <supabase>/rest/v1/changelog_entries?select=id&limit=0` | HTTP 200 (an empty list; reads no rows, but does reach the database) |
 
 The two Supabase checks send FoxTrack's **publishable** key, the same public key the website ships to every
 browser. The monitor finds it in the site's JavaScript, accepts it only if it is an `sb_publishable_…` key or
-an `anon` key for this project, and caches it on the `data` branch. Until a key is found, both checks
-run without one and count any answer below HTTP 500 as working. To pin it instead, put it in
+an `anon` key for this project, and caches it on the `data` branch. Without a key the gateway
+answers 401 before the service is reached, so both checks then show *Not checked* rather than a hollow
+*Working*; a 5xx still counts as a failure. To pin it instead, put it in
 `supabase.publishableKey` in `config/monitor.json`. Never put any other key there.
 
 The FoxTrack logo and icon are copied once from foxtrack.studio to `brand/` on the `data` branch and served
@@ -109,7 +112,8 @@ Everything is in `config/monitor.json`.
   non-critical check (sign-in) gives *Some problems*.
 - `dependencies`: `feeds` are tried in order and the format is recognised from the JSON itself (Atlassian
   Statuspage, Better Stack, Instatus). `include` / `exclude` / `group` are case-insensitive patterns for the
-  part names that can affect FoxTrack. Cloudflare only counts a short list of global services, so a data
+  part names that can affect FoxTrack. Polar's feed lists every part twice (Production and Sandbox); `group` keeps Production only.
+  Cloudflare only counts a short list of global services, so a data
   centre in maintenance never turns the page yellow. `affects` is the plain-words text on the page.
 
 ## Working on it

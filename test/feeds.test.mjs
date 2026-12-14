@@ -35,6 +35,20 @@ test('Cloudflare: a lone data-centre component under maintenance and an overall 
   assert.deepEqual(r.incidents, []);
 });
 
+test('Cloudflare: a minor Workers incident marks the provider degraded, not an outage', () => {
+  const feed = fixture('statuspage-cloudflare');
+  feed.components.find((c) => c.name === 'Workers').status = 'degraded_performance';
+  feed.incidents.push({
+    name: 'Changes to Cloudflare Workers are not producing Event Subscription events', impact: 'minor', status: 'identified',
+    started_at: '2026-11-10T18:00:00.000Z', shortlink: 'https://stspg.io/cf3', components: [{ id: 'k3', name: 'Workers' }],
+  });
+  const cloudflare = { url: 'https://www.cloudflarestatus.com', group: '^Cloudflare Sites and Services$', onNoMatch: 'unknown', incidentsWithoutComponents: false, include: ['^CDN/Cache$', '^Workers$'] };
+  const r = evaluate(cloudflare, parseFeed(feed, NOW));
+  assert.equal(r.state, 'degraded'); // the row shows it; the headline rule (view tests) keeps "All working"
+  assert.deepEqual(r.parts, [{ name: 'CDN/Cache', state: 'ok' }, { name: 'Workers', state: 'degraded' }]);
+  assert.deepEqual(r.incidents.map((i) => i.title), ['Changes to Cloudflare Workers are not producing Event Subscription events']);
+});
+
 test('no relevant part: onNoMatch "unknown" gives unknown, "all" uses every part', () => {
   const base = { url: 'u', include: ['^Nope$'] };
   const unknown = judge({ ...base, onNoMatch: 'unknown' }, 'statuspage-supabase');
@@ -59,11 +73,26 @@ test('Statuspage status.json only: overall indicator, no parts', () => {
   }
 });
 
-test('Better Stack index.json: parts, not_monitored skipped, open non-maintenance reports are incidents', () => {
-  const r = judge({ url: 'https://status.polar.sh', include: [] }, 'betterstack-index');
-  assert.deepEqual(r.parts, [{ name: 'API', state: 'ok' }, { name: 'Checkout', state: 'degraded' }]);
+const POLAR = { url: 'https://status.polar.sh', group: '^Production$', include: [], onNoMatch: 'all' };
+
+test('Better Stack (Polar): only Production parts count, each listed once; Sandbox downtime is ignored', () => {
+  const r = judge(POLAR, 'betterstack-index');
+  assert.deepEqual(r.parts, [{ name: 'API', state: 'ok' }, { name: 'Checkout', state: 'ok' }]);
+  assert.equal(r.state, 'ok');
+});
+
+test('Better Stack (Polar): a resolved report with ends_at null is not an incident', () => {
+  assert.deepEqual(judge(POLAR, 'betterstack-index').incidents, []);
+});
+
+test('Better Stack: an open report is an incident and a degraded Production part shows', () => {
+  const feed = fixture('betterstack-index');
+  feed.included.find((r) => r.id === '22').attributes.status = 'degraded';
+  feed.included.find((r) => r.id === '31').attributes.aggregate_state = 'degraded';
+  const r = evaluate(POLAR, parseFeed(feed, NOW));
   assert.equal(r.state, 'degraded');
-  assert.deepEqual(r.incidents, [{ title: 'Slow checkout', impact: 'degraded', startedAt: '2026-12-14T03:00:00.000Z', url: 'https://status.polar.sh' }]);
+  assert.deepEqual(r.parts, [{ name: 'API', state: 'ok' }, { name: 'Checkout', state: 'degraded' }]);
+  assert.deepEqual(r.incidents, [{ title: 'Event ingestion degraded ', impact: 'degraded', startedAt: '2026-10-13T09:12:00.000Z', url: 'https://status.polar.sh' }]);
 });
 
 test('Instatus summary: overall status and active incidents', () => {
@@ -88,7 +117,7 @@ test('unrecognised shapes are rejected', () => {
 });
 
 test('resolveDependency: first feed that parses wins; failures fall through', async () => {
-  const dep = { id: 'p', name: 'Polar', affects: 'x', url: 'https://p', feeds: ['https://p/html', 'https://p/weird', 'https://p/index.json', 'https://p/never'], include: [] };
+  const dep = { id: 'p', name: 'Polar', affects: 'x', url: 'https://p', feeds: ['https://p/html', 'https://p/weird', 'https://p/index.json', 'https://p/never'], group: '^Production$', include: [] };
   const seen = [];
   const fetchJson = async (url) => {
     seen.push(url);
@@ -99,7 +128,7 @@ test('resolveDependency: first feed that parses wins; failures fall through', as
   const { feedUrl, result } = await resolveDependency(dep, fetchJson, NOW);
   assert.equal(feedUrl, 'https://p/index.json');
   assert.deepEqual(seen, ['https://p/html', 'https://p/weird', 'https://p/index.json']);
-  assert.equal(result.state, 'degraded');
+  assert.equal(result.state, 'ok');
   assert.equal(result.fetchedAt, '2026-12-14T05:00:00.000Z');
   assert.equal(result.note, undefined);
 });

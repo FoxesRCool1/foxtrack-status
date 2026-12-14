@@ -32,18 +32,17 @@
       "url": "{supabase}/auth/v1/health",
       "supabaseKey": true,
       "expect": { "status": [200] },
-      "expectWithoutKey": { "statusBelow": 500 }
+      "expectWithoutKey": { "statusBelow": 500, "inconclusive": [401, 403] }
     },
     {
       "id": "data",
       "name": "Data service",
       "description": "Loading and saving your orders, filament and printers",
       "critical": true,
-      "url": "{supabase}/rest/v1/",
-      "method": "HEAD",
+      "url": "{supabase}/rest/v1/changelog_entries?select=id&limit=0",
       "supabaseKey": true,
-      "expect": { "statusBelow": 500 },
-      "expectWithoutKey": { "statusBelow": 500 }
+      "expect": { "status": [200] },
+      "expectWithoutKey": { "statusBelow": 500, "inconclusive": [401, 403] }
     }
   ],
   "dependencies": [
@@ -82,7 +81,7 @@
       "affects": "Subscriptions and payments",
       "url": "https://status.polar.sh",
       "feeds": ["https://status.polar.sh/index.json", "https://status.polar.sh/summary.json", "https://status.polar.sh/api/v2/summary.json"],
-      "include": [],
+      "group": "^Production$", "include": [],
       "onNoMatch": "all"
     },
     {

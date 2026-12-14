@@ -14,6 +14,8 @@ export function keyHeaders(check, key) {
 export function judge(rule, { status, body, cfMitigated }) {
   // A Cloudflare bot challenge aimed at the CI runner says nothing about the site itself.
   if (cfMitigated) return { outcome: 'inconclusive', reason: 'Cloudflare challenge', detail: 'Cloudflare challenge' };
+  // Without the public key the gateway refuses us before the service is reached: no verdict.
+  if (rule.inconclusive?.includes(status)) return { outcome: 'inconclusive', reason: 'Public key not available', detail: 'Public key not available' };
   const fail = (reason) => ({ outcome: 'fail', reason, detail: reason });
   const statusOk = rule.status?.includes(status) ?? status < rule.statusBelow;
   if (!statusOk) return fail(`HTTP ${status}`);

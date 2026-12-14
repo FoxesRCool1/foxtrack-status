@@ -86,13 +86,20 @@ export function headline(status, now) {
     return { level: 'down', title: 'FoxTrack is down', detail: notResponding(down) };
   }
 
-  const troubled = dependencies.filter((d) => d.state === 'degraded' || d.state === 'outage');
-  if (down.length || troubled.length) {
+  // While FoxTrack's own checks pass, only a provider outage changes the headline. Providers
+  // often carry minor issues for weeks that never touch FoxTrack; those get one short line.
+  const outages = dependencies.filter((d) => d.state === 'outage');
+  const minor = dependencies.filter((d) => d.state === 'degraded');
+  const minorLine = minor.length
+    ? `${joinList(minor.map((d) => d.name))} ${minor.length === 1 ? 'is reporting a minor issue' : 'are reporting minor issues'}.`
+    : null;
+  if (down.length || outages.length) {
     const sentences = [];
     if (down.length) sentences.push(notResponding(down));
-    for (const d of troubled) {
-      sentences.push(`${d.name} is reporting problems. That can affect ${lowerFirst(d.affects)}.`);
+    for (const d of outages) {
+      sentences.push(`${d.name} is reporting an outage. That can affect ${lowerFirst(d.affects)}.`);
     }
+    if (minorLine) sentences.push(minorLine);
     return { level: 'problems', title: 'Some problems', detail: sentences.join(' ') };
   }
 
@@ -120,6 +127,7 @@ export function headline(status, now) {
   if (maintenance.length) {
     sentences.push(`${joinList(maintenance.map((d) => d.name))} ${maintenance.length === 1 ? 'has' : 'have'} maintenance in progress.`);
   }
+  if (minorLine) sentences.push(minorLine);
   return { level: 'ok', title: 'All working', detail: sentences.join(' ') };
 }
 
