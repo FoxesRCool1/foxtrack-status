@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-17T12:25:28.000Z",
+  "checkedAt": "2026-12-17T12:30:49.000Z",
   "intervalMinutes": 5,
   "checks": [
     {
       "state": "up",
       "since": "2026-12-14T09:14:08.000Z",
-      "lastCheckedAt": "2026-12-17T12:25:28.000Z",
-      "latencyMs": 1248,
+      "lastCheckedAt": "2026-12-17T12:30:49.000Z",
+      "latencyMs": 204,
       "detail": "HTTP 200",
       "id": "website",
       "name": "Website",
@@ -17,8 +17,8 @@
     {
       "state": "up",
       "since": "2026-12-14T09:14:08.000Z",
-      "lastCheckedAt": "2026-12-17T12:25:28.000Z",
-      "latencyMs": 956,
+      "lastCheckedAt": "2026-12-17T12:30:49.000Z",
+      "latencyMs": 985,
       "detail": "HTTP 200",
       "id": "signin",
       "name": "Sign-in",
@@ -28,8 +28,8 @@
     {
       "state": "up",
       "since": "2026-12-14T09:14:08.000Z",
-      "lastCheckedAt": "2026-12-17T12:25:28.000Z",
-      "latencyMs": 478,
+      "lastCheckedAt": "2026-12-17T12:30:49.000Z",
+      "latencyMs": 963,
       "detail": "HTTP 200",
       "id": "data",
       "name": "Data service",
@@ -43,7 +43,7 @@
       "name": "Supabase",
       "affects": "Sign-in, your saved data and file uploads",
       "url": "https://status.supabase.com",
-      "fetchedAt": "2026-12-17T12:25:28.000Z",
+      "fetchedAt": "2026-12-17T12:30:49.000Z",
       "state": "outage",
       "parts": [
         {
@@ -65,7 +65,7 @@
       "name": "Lovable",
       "affects": "Loading the FoxTrack app itself",
       "url": "https://status.lovable.dev",
-      "fetchedAt": "2026-12-17T12:25:28.000Z",
+      "fetchedAt": "2026-12-17T12:30:49.000Z",
       "state": "ok",
       "parts": [
         {
@@ -84,7 +84,7 @@
       "name": "Cloudflare",
       "affects": "Reaching foxtrack.studio from your network",
       "url": "https://www.cloudflarestatus.com",
-      "fetchedAt": "2026-12-17T12:25:28.000Z",
+      "fetchedAt": "2026-12-17T12:30:49.000Z",
       "state": "degraded",
       "parts": [
         {
@@ -97,7 +97,7 @@
         },
         {
           "name": "Network",
-          "state": "ok"
+          "state": "degraded"
         },
         {
           "name": "SSL Certificate Provisioning",
@@ -118,6 +118,12 @@
       ],
       "incidents": [
         {
+          "title": "Network Performance Issues in Asia Pacific",
+          "impact": "minor",
+          "startedAt": "2026-12-17T12:29:27.673Z",
+          "url": "https://www.cloudflarestatus.com/incidents/yjleq6nkou95"
+        },
+        {
           "title": "Changes to Cloudflare Workers are not producing Event Subscription events",
           "impact": "minor",
           "startedAt": "2026-11-10T01:53:58.905Z",
@@ -130,7 +136,7 @@
       "name": "Polar",
       "affects": "Subscriptions and payments",
       "url": "https://status.polar.sh",
-      "fetchedAt": "2026-12-17T12:25:28.000Z",
+      "fetchedAt": "2026-12-17T12:30:49.000Z",
       "state": "ok",
       "parts": [
         {
@@ -165,7 +171,7 @@
       "name": "Resend",
       "affects": "Emails from FoxTrack, such as sign-in links and receipts",
       "url": "https://resend-status.com",
-      "fetchedAt": "2026-12-17T12:25:28.000Z",
+      "fetchedAt": "2026-12-17T12:30:49.000Z",
       "state": "ok",
       "parts": [
         {
@@ -208,7 +214,7 @@
       "name": "Shopify",
       "affects": "Syncing orders from your Shopify store",
       "url": "https://www.shopifystatus.com",
-      "fetchedAt": "2026-12-17T12:25:28.000Z",
+      "fetchedAt": "2026-12-17T12:30:49.000Z",
       "state": "ok",
       "parts": [
         {
