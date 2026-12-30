@@ -1,15 +1,17 @@
 {
-  "lastRunAt": "2026-12-30T01:50:42.000Z",
+  "lastRunAt": "2026-12-30T01:55:29.000Z",
   "failures": {
     "website": 0,
     "signin": 0,
-    "data": 0
+    "data": 2
   },
-  "firstFailureAt": {},
+  "firstFailureAt": {
+    "data": "2026-12-30T01:55:29.000Z"
+  },
   "key": {
     "value": "sb_publishable_b_1Um-nmq8KTVKcbaehlcA_uqp009cH",
     "foundAt": "2026-12-14T09:14:08.000Z"
   },
   "squashedAt": "2026-12-28T09:20:45.315Z",
-  "keySearchedAt": "2026-12-14T09:14:08.000Z"
+  "keySearchedAt": "2026-12-30T01:55:29.000Z"
 }
